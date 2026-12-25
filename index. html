@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172554">
+<title>സൂറത്തുൽ മുഅ്മിനൂൻ | ഇന്ററാക്ടീവ് ക്വിസ്</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172554;--muted:#64748b;--bg:#f3f6ff;--card:#fff;--line:#e2e8f0;--primary:#5b4bdb;--good:#12805c;--bad:#c2414b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0%,#dbeafe 0,transparent 32%),radial-gradient(circle at 100% 20%,#fce7f3 0,transparent 30%),var(--bg);font-family:'Anek Malayalam',sans-serif;color:var(--ink);line-height:1.65}
+.wrap{width:min(900px,100% - 28px);margin:24px auto 50px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 25px;color:white;background:linear-gradient(125deg,#172554,#4338ca 58%,#7c3aed);box-shadow:0 18px 40px #312e8140}
+.hero:after{content:"۞";position:absolute;right:18px;top:-42px;font:150px 'Tajawal';color:#ffffff18}
+.kicker{font-size:14px;letter-spacing:.04em;color:#c7d2fe;font-weight:700}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.25;margin:7px 0}
+.hero p{margin:5px 0 0;color:#e0e7ff;font-size:17px}
+.arabic-title{font:700 30px 'Tajawal',serif;direction:rtl;text-align:right;margin-top:14px;color:#fef3c7}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pill{background:#ffffff20;border:1px solid #ffffff35;border-radius:999px;padding:5px 13px;font-size:14px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 2px 10px}
+.progressbox{flex:1}
+.progress-label{display:flex;justify-content:space-between;color:#475569;font-weight:600;font-size:14px}
+.track{height:9px;background:#dbe3f3;border-radius:20px;overflow:hidden;margin-top:6px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#06b6d4,#6366f1,#a855f7);border-radius:20px;transition:width .25s}
+button{font:600 16px 'Anek Malayalam',sans-serif;border:0;border-radius:13px;padding:10px 17px;cursor:pointer;transition:.18s}
+button:focus-visible,.option:focus-within{outline:3px solid #f59e0b;outline-offset:3px}
+.reset{background:#fff;color:#475569;border:1px solid var(--line)}
+.question-card{background:var(--card);border:1px solid #e4e9f5;border-radius:20px;padding:20px;margin:13px 0;box-shadow:0 8px 24px #1e293b0a}
+.qhead{display:flex;align-items:flex-start;gap:12px}
+.num{flex:0 0 38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:800;background:linear-gradient(135deg,#06b6d4,#6366f1)}
+.qtext{font-size:19px;font-weight:700;line-height:1.55;flex:1}
+.arabic{font:700 25px/1.9 'Tajawal',serif;direction:rtl;text-align:right;unicode-bidi:plaintext;background:#f5f3ff;border:1px solid #e9d5ff;color:#4c1d95;border-radius:13px;padding:8px 14px;margin:14px 0 12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.option{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:12px 13px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:#334155;min-height:52px;cursor:pointer}
+.option:hover{border-color:#a5b4fc;background:#f8faff}
+.option input{accent-color:#5b4bdb;width:18px;height:18px;margin:4px 0 0;flex:none}
+.option .letter{font-weight:800;color:#6366f1;min-width:19px}
+.option.selected{border-color:#6366f1;background:#eef2ff;box-shadow:0 0 0 2px #6366f11a}
+.option.correct{border-color:#16a34a;background:#ecfdf5;color:#14532d}
+.option.wrong{border-color:#ef4444;background:#fff1f2;color:#881337}
+.feedback{display:none;margin-top:12px;border-radius:12px;padding:9px 12px;font-weight:600;font-size:15px}
+.feedback.show{display:block}.feedback.good{background:#ecfdf5;color:#166534}.feedback.bad{background:#fff1f2;color:#9f1239}
+.bottom{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:20px;text-align:center}
+.primary{background:linear-gradient(120deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 7px 18px #4f46e533}
+.primary:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.result{display:none;margin-top:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#fdf2f8);text-align:center}
+.result.show{display:block}
+.score{font-size:38px;font-weight:800;color:#4338ca;line-height:1.2}
+.result p{margin:5px 0}
+.note{font-size:13px;color:#64748b;margin-top:14px}
+@media(max-width:620px){.wrap{width:calc(100% - 18px);margin:10px auto 30px}.hero{padding:23px 18px;border-radius:21px}.question-card{padding:15px;border-radius:17px}.options{grid-template-columns:1fr;gap:8px}.qtext{font-size:18px}.arabic{font-size:24px}.toolbar{align-items:flex-end}.reset{padding:8px 12px;font-size:14px}}
+@media print{body{background:#fff}.hero{box-shadow:none}.reset,.bottom button{display:none}.question-card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ഇന്ററാക്ടീവ് ഇസ്‌ലാമിക് ക്വിസ്</div>
+  <h1>സൂറത്തുൽ മുഅ്മിനൂൻ</h1>
+  <p>ആയത്തുകൾ 17 മുതൽ 30 വരെ · തഫ്സീർ അടിസ്ഥാനമാക്കി</p>
+  <div class="arabic-title">سُورَةُ الْمُؤْمِنُونَ</div>
+  <div class="stats"><span class="pill">25 ചോദ്യങ്ങൾ</span><span class="pill">ഓരോ ചോദ്യത്തിനും 4 ഓപ്ഷനുകൾ</span><span class="pill">ഒരു ശരിയുത്തരം</span></div>
+</header>
+
+<div class="toolbar">
+  <div class="progressbox">
+    <div class="progress-label"><span>ഉത്തരം നൽകിയവ</span><span id="progressText">0 / 25</span></div>
+    <div class="track"><div class="bar" id="progressBar"></div></div>
+  </div>
+  <button class="reset" onclick="resetQuiz()">പുനരാരംഭിക്കുക ↻</button>
+</div>
+
+<main id="quiz"></main>
+<section class="bottom">
+  <button class="primary" id="submitBtn" onclick="submitQuiz()">ഉത്തരങ്ങൾ സമർപ്പിക്കുക</button>
+  <div class="result" id="result" aria-live="polite"></div>
+  <p class="note">ഓരോ ചോദ്യത്തിനും അനുയോജ്യമായ ഒരു ഓപ്ഷൻ മാത്രം തിരഞ്ഞെടുക്കുക. സമർപ്പിച്ചശേഷം ശരിയുത്തരങ്ങൾ കാണാം.</p>
+</section>
+</div>
+<script>
+const questions = [
+{q:"قَدَر എന്ന വാക്ക് 18-ാം ആയത്തിൽ ഏത് അർഥത്തിലാണ് ഉപയോഗിച്ചിരിക്കുന്നത്?",o:["കഴിവ്","ഒരു നിശ്ചിത അളവ്","ശക്തി","അനുഗ്രഹം"],a:1},
+{q:"താഴെ കൊടുത്ത പ്രാർഥന ആരുടേതാണ്?",ar:"قَالَ رَبِّ انصُرْنِي بِمَا كَذَّبُونِ",o:["ഇബ്റാഹീം നബി (അ)","മൂസാ നബി (അ)","നൂഹ് നബി (അ)","ഈസാ നബി (അ)"],a:2},
+{q:"ആയത്ത് 19-ൽ പ്രത്യേകം പരാമർശിക്കുന്ന രണ്ട് പ്രധാന ഫലവൃക്ഷങ്ങൾ ഏതെല്ലാമാണ്?",o:["മാവും പ്ലാവും","ഈത്തപ്പനയും മുന്തിരിയും","ഒലിവും അത്തിയും","തെങ്ങും കമുകും"],a:1},
+{q:"ملأ എന്ന പദത്തിന്റെ അർഥം എന്താണ്?",o:["വിശ്വാസികൾ","കുട്ടികൾ","പ്രമാണിമാർ","ദരിദ്രർ"],a:2},
+{q:"സീനാ പർവതത്തിൽനിന്ന് ഉണ്ടാകുന്ന വൃക്ഷത്തിൽനിന്ന് എണ്ണയും പിന്നെ എന്തുമാണ് ലഭിക്കുന്നതെന്ന് അല്ലാഹു ആയത്ത് 20-ൽ പറയുന്നത്?",o:["തേൻ","കറി","പാൽ","വെള്ളം"],a:1},
+{q:"കപ്പൽ ജൂദീ പർവതത്തിൽ ചെന്നണഞ്ഞത് ഏത് സൂറത്തിലാണ് പരാമർശിക്കുന്നത്?",o:["സൂറത്തുൽ ബഖറ","സൂറത്ത് യൂനുസ്","സൂറത്ത് ഹൂദ്","സൂറത്തുൽ അൻബിയാഅ്"],a:2},
+{q:"بطون എന്ന പദത്തിന്റെ അർഥം എന്താണ്?",o:["കൈകൾ","കാലുകൾ","വയറുകൾ","തലകൾ"],a:2},
+{q:"“അവയുടെ മേലും കപ്പലുകളിലുമായി നിങ്ങൾ വഹിക്കപ്പെടുന്നു” എന്നതിലെ അവകൾ എന്നതുകൊണ്ട് ഉദ്ദേശിക്കുന്നത് എന്താണ്?",o:["കുതിരകൾ","കന്നുകാലികൾ","മലകൾ","മരങ്ങൾ"],a:1},
+{q:"താഴെ കൊടുത്ത ഖുർആൻ വാചകത്തിന്റെ അർഥം എന്താണ്?",ar:"وَإِنَّا عَلَىٰ ذَهَابٍ بِهِۦ لَقَادِرُونَ",o:["തീർച്ചയായും മഴ പെയ്യിക്കാൻ നാം കഴിവുള്ളവരാണ്","തീർച്ചയായും അത് വറ്റിച്ചുകളയുവാൻ നാം കഴിവുള്ളവനാകുന്നു","തീർച്ചയായും വെള്ളം സംഭരിക്കാൻ നാം കഴിവുള്ളവരാണ്","തീർച്ചയായും വെള്ളം വർധിപ്പിക്കാൻ നാം കഴിവുള്ളവരാണ്"],a:1},
+{q:"ഭ്രാന്ത് എന്ന അർഥത്തിൽ നൂഹ് നബിയെക്കുറിച്ച് ആരോപണം ഉന്നയിക്കാൻ ഉപയോഗിച്ച പദം ഏതാണ്?",o:["مَلَكٌ","جِنَّةٌ","رَجُلٌ","كَذَّابٌ"],a:1},
+{q:"അക്രമികളായ ജനതയിൽനിന്ന് ഞങ്ങളെ രക്ഷിച്ച അല്ലാഹുവിന് സ്തുതി എന്ന് എപ്പോൾ പ്രാർഥിക്കാനാണ് അല്ലാഹു കൽപിച്ചത്?",o:["കപ്പൽ നിർമിക്കുമ്പോൾ","കപ്പലിൽ കയറാൻ തീരുമാനിക്കുമ്പോൾ","കപ്പലിൽ ശരിയായി കയറിയതിനുശേഷം","കപ്പൽ മലയിൽ ചെന്ന് അണയുമ്പോൾ"],a:2},
+{q:"എണ്ണ എന്ന അർഥം വരുന്ന പദം ഏതാണ്?",o:["مَاءٌ","دُهْنٌ","لَبَنٌ","عَسَلٌ"],a:1},
+{q:"താഴെ പറയുന്നവരിൽ നൂഹ് നബിയുടെ മക്കളുടെ പേരുകളിൽ പെടാത്തത് ആര്?",o:["ഖാറൂൻ","യാഫിസ്","സാമ്","ഹാം"],a:0},
+{q:"നൂഹ് നബിക്കും കൽപിക്കപ്പെട്ടവർക്കും കപ്പലിൽ കയറാനുള്ള അടയാളമായി അല്ലാഹു പ്രസ്താവിച്ച കാര്യം എന്താണ്?",o:["ആകാശം ഇരുണ്ടുപോകുക","അടുപ്പിൽനിന്ന് വെള്ളം പൊട്ടിയൊഴുകുക","മലകൾ വിറയ്ക്കുക","സൂര്യൻ അസ്തമിക്കുക"],a:1},
+{q:"فواكه എന്നാൽ എന്താണ്?",o:["പച്ചക്കറികൾ","ധാന്യങ്ങൾ","പഴവർഗങ്ങൾ","പൂക്കൾ"],a:2},
+{q:"അല്ലാഹു ഉദ്ദേശിച്ചിരുന്നുവെങ്കിൽ എന്ത് ഇറക്കുമായിരുന്നു എന്നാണ് നൂഹ് നബിയുടെ സമൂഹം എതിർത്തുപറഞ്ഞത്?",o:["മലക്കുകളെ","രാജാക്കന്മാരെ","സമ്പന്നരെ","പണ്ഡിതന്മാരെ"],a:0},
+{q:"താഴെ കൊടുത്ത വാചകത്തിന്റെ അർഥം എന്താണ്?",ar:"وَإِن كُنَّا لَمُبْتَلِينَ",o:["തീർച്ചയായും നാം അനുഗ്രഹിക്കുന്നവരാണ്","തീർച്ചയായും നാം പരീക്ഷിക്കുന്നവരാണ്","തീർച്ചയായും നാം ശിക്ഷിക്കുന്നവരാണ്","തീർച്ചയായും നാം ക്ഷമിക്കുന്നവരാണ്"],a:1},
+{q:"ആയത്ത് 21-ൽ തീർച്ചയായും നിങ്ങൾക്ക് ഗുണപാഠമുണ്ട് എന്ന് പറയുന്നത് എന്തിലാണ്?",o:["മലക്കുകളിൽ","പ്രവാചകന്മാരിൽ","കപ്പലുകളിൽ","കന്നുകാലികളിൽ"],a:3},
+{q:"ആയത്ത് 29-ൽ أَنْزَلَ എന്ന ക്രിയയിൽനിന്ന് നിഷ്പന്നമായ എത്ര പദങ്ങളുണ്ട്?",o:["ഒന്ന്","രണ്ട്","മൂന്ന്","നാല്"],a:2},
+{q:"“അക്രമം ചെയ്തിട്ടുള്ളവരുടെ കാര്യത്തിൽ നീ എന്നെ അഭിമുഖീകരിക്കരുത്” എന്ന് അല്ലാഹു ആരോടാണ് കൽപിച്ചത്?",o:["മൂസാ നബി (അ)","നൂഹ് നബി (അ)","ഇബ്റാഹീം നബി (അ)","ലൂത്ത് നബി (അ)"],a:1},
+{q:"“നിങ്ങൾ അവയിൽനിന്ന് ഭക്ഷണം കഴിക്കുകയും ചെയ്യുന്നു” എന്ന് ആയത്ത് 21-ൽ പറയുന്നത് എന്തിനെക്കുറിച്ചാണ്?",o:["ഒലീവ് മരത്തിൽനിന്ന്","ഈത്തപ്പഴങ്ങളിൽനിന്ന്","മുന്തിരിയിൽനിന്ന്","കന്നുകാലികളിൽനിന്ന്"],a:3},
+{q:"طرائق എന്ന പദത്തിന്റെ അർഥം എന്താണ്?",o:["വഴികൾ","പർവതങ്ങൾ","നദികൾ","നക്ഷത്രങ്ങൾ"],a:0},
+{q:"നൂഹ് നബിക്ക് കപ്പൽ നിർമിക്കാൻ അല്ലാഹുവിന്റെ പക്കൽനിന്ന് ലഭിച്ച രണ്ട് അനുഗ്രഹങ്ങൾ ഏതൊക്കെയാണ്?",o:["സമ്പത്തും അധികാരവും","അല്ലാഹുവിന്റെ നിരീക്ഷണവും ദിവ്യബോധനവും","മലക്കുകളുടെ സഹായവും സൈന്യവും","ജനങ്ങളുടെ സഹായവും സമ്പത്തും"],a:1},
+{q:"താഴെ കൊടുത്ത ഖുർആൻ വാചകത്തിന്റെ അർഥം എന്താണ്?",ar:"فَأَسْكَنَّاهُ فِي الْأَرْضِ",o:["നാം അതിനെ ആകാശത്തേക്ക് ഉയർത്തി","നാം അതിനെ ഭൂമിയിൽ തങ്ങിനിൽക്കുമാറാക്കി","നാം അതിനെ കടലിലേക്ക് ഒഴുക്കി","നാം അതിനെ നീരാവിയാക്കി"],a:1},
+{q:"നൂഹ് നബി (അ) തന്റെ ജനതയെ സത്യദീനിലേക്ക് എത്ര വർഷത്തോളം ക്ഷണിച്ചുകൊണ്ടിരുന്നു?",o:["500 വർഷം","700 വർഷം","950 വർഷം","1000 വർഷം"],a:2}
+];
+const quiz=document.getElementById('quiz');
+const letters=['A','B','C','D'];
+function render(){
+ quiz.innerHTML='';
+ questions.forEach((item,i)=>{
+  const card=document.createElement('section');card.className='question-card';card.id='q'+i;
+  const head=document.createElement('div');head.className='qhead';
+  const num=document.createElement('div');num.className='num';num.textContent=i+1;
+  const title=document.createElement('div');title.className='qtext';title.textContent=item.q;
+  head.append(num,title);card.append(head);
+  if(item.ar){const ar=document.createElement('div');ar.className='arabic';ar.lang='ar';ar.dir='rtl';ar.textContent=item.ar;card.append(ar)}
+  const opts=document.createElement('div');opts.className='options';
+  item.o.forEach((opt,j)=>{
+   const label=document.createElement('label');label.className='option';
+   const radio=document.createElement('input');radio.type='radio';radio.name='question'+i;radio.value=j;
+   radio.addEventListener('change',()=>{opts.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));label.classList.add('selected');updateProgress()});
+   const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[j]+'.';
+   const txt=document.createElement('span');txt.textContent=opt;
+   label.append(radio,letter,txt);opts.append(label);
+  });
+  card.append(opts);
+  const fb=document.createElement('div');fb.className='feedback';fb.id='fb'+i;card.append(fb);
+  quiz.append(card);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const n=questions.filter((q,i)=>document.querySelector('input[name="question'+i+'"]:checked')).length;
+ document.getElementById('progressText').textContent=n+' / '+questions.length;
+ document.getElementById('progressBar').style.width=(n/questions.length*100)+'%';
+}
+function submitQuiz(){
+ let answered=0,score=0;
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector('input[name="question'+i+'"]:checked');
+  const card=document.getElementById('q'+i),fb=document.getElementById('fb'+i);
+  card.querySelectorAll('.option').forEach((el,j)=>{
+   el.classList.remove('correct','wrong');
+   if(j===q.a)el.classList.add('correct');
+   if(selected&&j===Number(selected.value)&&j!==q.a)el.classList.add('wrong');
+  });
+  if(selected){answered++;if(Number(selected.value)===q.a)score++}
+  fb.className='feedback show '+(selected&&Number(selected.value)===q.a?'good':'bad');
+  fb.textContent=(selected&&Number(selected.value)===q.a?'ശരിയുത്തരം! ':'ശരിയുത്തരം: ')+letters[q.a]+'. '+q.o[q.a];
+ });
+ const result=document.getElementById('result');result.className='result show';
+ result.innerHTML='<div class="score">'+score+' / '+questions.length+'</div><p><strong>'+ (score>=22?'മികച്ച പ്രകടനം!':score>=17?'നല്ല ശ്രമം!':score>=10?'നന്നായി പരിശീലിക്കുക!':'വീണ്ടും ശ്രമിക്കാം!')+'</strong></p><p>ഉത്തരം നൽകിയത്: '+answered+' / '+questions.length+'</p>';
+ document.getElementById('submitBtn').textContent='ഫലം കാണിച്ചു';
+ result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetQuiz(){
+ render();document.getElementById('result').className='result';document.getElementById('result').innerHTML='';document.getElementById('submitBtn').textContent='ഉത്തരങ്ങൾ സമർപ്പിക്കുക';window.scrollTo({top:0,behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
